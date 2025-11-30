@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurotransmitter Quiz - Extended</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; }
+        h1 { text-align: center; color: #333; }
+        .quiz-container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .question { font-size: 18px; margin-bottom: 10px; }
+        .options { list-style: none; padding: 0; }
+        .options li { margin-bottom: 8px; }
+        .correct { color: green; font-weight: bold; }
+        .incorrect { color: red; font-weight: bold; }
+        .answer-feedback { margin-top: 5px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Neurotransmitter Function Quiz</h1>
+    <div class="quiz-container" id="quiz"></div>
+
+    <script>
+        const quizData = [
+            // Acetylcholine
+            { question: "Which neurotransmitter is used by spinal cord neurons to control muscles?", options: ["Acetylcholine", "GABA", "Glutamate", "Serotonin"], answer: "Acetylcholine" },
+            { question: "Acetylcholine is mostly:", options: ["Excitatory", "Inhibitory", "Both", "Neither"], answer: "Excitatory" },
+            { question: "Acetylcholine helps regulate:", options: ["Memory", "Mood", "Pain pathways", "Reward"], answer: "Memory" },
+
+            // Dopamine
+            { question: "Which neurotransmitter produces feelings of pleasure in the brain reward system?", options: ["Dopamine", "Norepinephrine", "Glycine", "Acetylcholine"], answer: "Dopamine" },
+            { question: "Dopamine is usually:", options: ["Excitatory", "Inhibitory", "Always excitatory", "Always inhibitory"], answer: "Inhibitory" },
+            { question: "Dopamine has multiple functions depending on:", options: ["Where in the brain it acts", "Its chemical structure", "Its color", "Its size"], answer: "Where in the brain it acts" },
+
+            // GABA
+            { question: "The major inhibitory neurotransmitter in the brain is:", options: ["Glutamate", "GABA", "Serotonin", "Acetylcholine"], answer: "GABA" },
+            { question: "GABA stands for:", options: ["Gamma-aminobutyric acid", "Glutamate amino acid", "General amino base", "Glycine amino bond"], answer: "Gamma-aminobutyric acid" },
+
+            // Glutamate
+            { question: "The most common excitatory neurotransmitter in the brain is:", options: ["GABA", "Glutamate", "Serotonin", "Dopamine"], answer: "Glutamate" },
+            { question: "Glutamate is involved in:", options: ["Excitatory signaling", "Inhibitory signaling", "Pain pathways", "Hormonal control"], answer: "Excitatory signaling" },
+
+            // Glycine
+            { question: "Which neurotransmitter is used mainly by neurons in the spinal cord and is inhibitory?", options: ["Glycine", "Glutamate", "Serotonin", "Dopamine"], answer: "Glycine" },
+            { question: "Glycine probably always acts as:", options: ["Excitatory neurotransmitter", "Inhibitory neurotransmitter", "Hormone", "Both"], answer: "Inhibitory neurotransmitter" },
+
+            // Norepinephrine
+            { question: "Norepinephrine acts as:", options: ["Neurotransmitter and hormone", "Only neurotransmitter", "Only hormone", "Neither"], answer: "Neurotransmitter and hormone" },
+            { question: "In the brain, norepinephrine is usually:", options: ["Excitatory", "Inhibitory", "Always inhibitory", "Neither"], answer: "Excitatory" },
+            { question: "Norepinephrine is part of:", options: ["Fight-or-flight response", "Pain pathways", "Memory regulation", "Mood control"], answer: "Fight-or-flight response" },
+
+            // Serotonin
+            { question: "Serotonin is involved in:", options: ["Mood, appetite, sensory perception", "Muscle control", "Reward system", "Hormonal control"], answer: "Mood, appetite, sensory perception" },
+            { question: "In the spinal cord, serotonin is inhibitory in:", options: ["Pain pathways", "Memory", "Pleasure", "Fight-or-flight"], answer: "Pain pathways" },
+
+            // Mixed questions
+            { question: "Which neurotransmitter is most associated with memory regulation?", options: ["Acetylcholine", "Serotonin", "GABA", "Glycine"], answer: "Acetylcholine" },
+            { question: "Which neurotransmitter is most associated with the fight-or-flight response?", options: ["Norepinephrine", "Dopamine", "Glutamate", "Serotonin"], answer: "Norepinephrine" },
+            { question: "Which neurotransmitter is most associated with inhibitory signaling in the brain?", options: ["GABA", "Glutamate", "Acetylcholine", "Serotonin"], answer: "GABA" }
+        ];
+
+        const quizContainer = document.getElementById('quiz');
+
+        quizData.forEach((q, index) => {
+            const questionElem = document.createElement('div');
+            questionElem.classList.add('question-block');
+            questionElem.innerHTML = `<p class='question'>${index + 1}. ${q.question}</p>`;
+
+            const optionsList = document.createElement('ul');
+            optionsList.classList.add('options');
+
+            q.options.forEach(option => {
+                const li = document.createElement('li');
+                li.innerHTML = `<label><input type='radio' name='question${index}' value='${option}'> ${option}</label>`;
+                optionsList.appendChild(li);
+            });
+
+            const feedback = document.createElement('div');
+            feedback.classList.add('answer-feedback');
+
+            optionsList.addEventListener('change', (e) => {
+                const selected = e.target.value;
+                if (selected === q.answer) {
+                    feedback.innerHTML = `<span class='correct'>Correct! The answer is ${q.answer}.</span>`;
+                } else {
+                    feedback.innerHTML = `<span class='incorrect'>Incorrect. The correct answer is ${q.answer}.</span>`;
+                }
+                const radios = optionsList.querySelectorAll('input[type=radio]');
+                radios.forEach(r => r.disabled = true);
+            });
+
+            questionElem.appendChild(optionsList);
+            questionElem.appendChild(feedback);
+            quizContainer.appendChild(questionElem);
+        });
+    </script>
+</body>
+</html>
